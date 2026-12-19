@@ -1,0 +1,35 @@
+{
+  "resultsPerPage": 2,
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-1001",
+        "published": "2024-05-01T00:00:00.000",
+        "lastModified": "2024-05-10T00:00:00.000",
+        "descriptions": [{ "lang": "en", "value": "OpenSSL contains a buffer overflow in some version." }],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  { "vulnerable": true, "criteria": "cpe:2.3:a:openssl:openssl:3.0.0:*:*:*:*:*:*:*" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2024-1002",
+        "published": "2024-05-02T00:00:00.000",
+        "lastModified": "2024-05-11T00:00:00.000",
+        "descriptions": [{ "lang": "en", "value": "A vulnerability with no CPE configuration available." }],
+        "configurations": []
+      }
+    }
+  ]
+}

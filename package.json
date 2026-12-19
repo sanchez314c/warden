@@ -1,0 +1,19 @@
+{
+  "name": "warden",
+  "productName": "Warden",
+  "version": "0.1.0",
+  "description": "Local-only defensive watch: CISA KEV + NVD + X breaking intel folded against this host's inventory, with an inbound wire watch. Observation only; never auto-blocks, never claims breach.",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "electron": "45.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

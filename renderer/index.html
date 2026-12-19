@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'" />
+  <title>Warden</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="posture" class="region" tabindex="0">
+      <div class="posture-line">
+        <span id="armed-state" class="chip armed">ARMED</span>
+        <span id="fidelity" class="muted">capture not started</span>
+      </div>
+      <div class="clocks">
+        <div class="clock" id="clock-intel">intel —</div>
+        <div class="clock" id="clock-inventory">inventory —</div>
+        <div class="clock" id="clock-x">x posts —</div>
+        <div class="clock" id="clock-headlines">headlines —</div>
+        <div class="clock" id="clock-storage">storage —</div>
+        <div class="clock" id="clock-alerts">alerts 0</div>
+      </div>
+      <div id="last-error" class="error-line"></div>
+    </header>
+
+    <div id="regions">
+      <section id="wire" class="region" tabindex="0" aria-label="Wire">
+        <h2>Wire <span class="hint">2</span>
+          <label class="filter"><input type="checkbox" id="f-external" /> external</label>
+          <label class="filter"><input type="checkbox" id="f-denied" /> denied</label>
+          <label class="filter"><input type="checkbox" id="f-sensitive" /> sensitive ports</label>
+          <button id="pause-view" class="ghost" title="Freeze the view without stopping capture">freeze view</button>
+        </h2>
+        <div class="tablewrap"><table id="wire-table">
+          <thead><tr><th>time</th><th>src</th><th>→ dst</th><th>state</th><th>proc</th><th>via</th></tr></thead>
+          <tbody id="wire-body"><tr><td colspan="6" class="muted">listening…</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section id="findings" class="region" tabindex="0" aria-label="Findings">
+        <h2>Findings <span class="hint">3</span></h2>
+        <div id="findings-list"><p class="muted">waiting for first inventory…</p></div>
+      </section>
+
+      <section id="intel" class="region" tabindex="0" aria-label="Intel">
+        <h2>Intel <span class="hint">4</span></h2>
+        <div id="intel-list"><p class="muted">waiting for first pull…</p></div>
+      </section>
+
+      <section id="alerts" class="region" tabindex="0" aria-label="Alerts">
+        <h2>Alerts <span class="hint">5</span> <button id="alerts-seen" class="ghost">mark seen</button></h2>
+        <div id="alerts-list"><p class="muted">no alerts.</p></div>
+      </section>
+
+      <section id="schedule" class="region" tabindex="0" aria-label="Schedule and settings">
+        <h2>Schedule <span class="hint">6</span></h2>
+        <div class="settings-grid">
+          <label>intel interval (min) <input type="number" id="set-intel" min="5" max="1440" /></label>
+          <label>inventory interval (min) <input type="number" id="set-inv" min="2" max="1440" /></label>
+          <label class="check"><input type="checkbox" id="set-xposts" /> X posts (xAI x_search)</label>
+          <label class="check"><input type="checkbox" id="set-headlines" /> headlines (BleepingComputer / The Hacker News)</label>
+          <label class="check"><input type="checkbox" id="set-notify-watch" /> notify on watch-severity</label>
+          <label class="check"><input type="checkbox" id="set-redact" /> redact hostname</label>
+          <label class="wide">xAI API key <input type="password" id="set-xaikey" placeholder="sk-… (stored 0600 in userData)" /></label>
+          <div class="wide row-btns">
+            <button id="btn-intel-now">pull intel now</button>
+            <button id="btn-inv-now">inventory now</button>
+            <button id="btn-x-now">x posts now</button>
+            <button id="btn-pause">pause</button>
+            <button id="btn-replay-sweep" title="Replays a synthetic 8-port sweep from a documentation IP to verify the alert path end-to-end">replay sweep (self-test)</button>
+          </div>
+          <div class="wide" id="schedule-errors"></div>
+        </div>
+      </section>
+
+      <section id="baseline" class="region" tabindex="0" aria-label="Baseline">
+        <h2>Baseline</h2>
+        <p class="muted" style="font-size:12px;margin:4px 0 8px">
+          External addresses are never auto-trusted. &ldquo;Mark normal&rdquo; records the listeners on screen now and local peers from the last 10 minutes.
+        </p>
+        <div class="row-btns" style="margin-bottom:8px">
+          <button id="btn-baseline-mark">mark last 10 minutes as normal</button>
+        </div>
+        <div id="baseline-listeners" class="mono" style="font-size:11px;color:var(--muted)"></div>
+        <div id="baseline-peers" class="mono" style="font-size:11px;color:var(--muted);margin-top:8px"></div>
+      </section>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
